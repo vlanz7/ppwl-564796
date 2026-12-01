@@ -114,7 +114,7 @@ class PendaftaranController extends Controller
 
     public function create(Request $request)
     {
-        if ($request->user()->level !== 'user') {abort(403);}
+        // if ($request->user()->level !== 'user') {abort(403);}
         $programs = Program::orderBy('nama_program')->get();
         $peserta = $request->user()->peserta;
         return view('pendaftaran.create', compact('programs', 'peserta'));

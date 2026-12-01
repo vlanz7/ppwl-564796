@@ -1,60 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker3.min.css">
-    <title>Edit Program</title>
-</head>
+@extends('layout.template')
 
-<body>
-    <header>
-        <h1>Edit Program</h1>
-    </header>
-    <main>
-        <form method="POST"
-              action="{{ route('program.update', $program->id_program) }}"
-              enctype="multipart/form-data">
-            @csrf
-            @method('PUT')
-            <div>Nama Program<input type="text" name="nama" value="{{ $program->nama_program }}"></div>
-            <div>Deskripsi <input type="text" name="deskripsi" value="{{ $program->deskripsi }}"></div>
-            <div>Biaya <input type="text" name="biaya" value="{{ $program->biaya }}"></div>
-            <div>Durasi <input type="text" name="durasi" value="{{ $program->durasi }}"></div>
-            <div>Kuota <input type="text" name="kuota" value="{{ $program->kuota }}"></div>
-            <div class="form-group">
-                <label>Gambar Program Saat Ini</label>
-                <div>
-                    @if ($program->gambar)
-                        <img src="{{ asset('storage/' . $program->gambar) }}"
-                            alt="Gambar {{ $program->nama_program }}"
-                            width="250">
-                    @else
-                        <p>Belum ada gambar.</p>
-                    @endif
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="gambar">Ganti Gambar Program</label>
-                <input type="file" name="gambar" id="gambar" class="form-control" accept=".jpg,.jpeg,.png">
-                <small class="form-text text-muted">
-                    Kosongkan jika tidak ingin mengganti gambar.
-                    Format JPG, JPEG, PNG. Maksimal 2 MB.
-                </small>
-            </div>
-            <button type="submit">Update</button>
-            <a href="{{ url('/home') }}">Kembali</a>
-        </form>
-    </main>
-    <footer>
-        <div class="footer-col">Alamat:<br>@yield('alamat')</div>
-        <div class="footer-col">Sosial Media:<br>@yield('sosialmedia')</div>
-        <p>&copy; @yield('copyright')</p>
-    </footer>
+@section('title', 'Edit Program')
 
-    <script src="js/script.js"></script>
-</body>
-</html>
+@section('headline')
+    <h2 class="herotext">Edit Program</h2>
+@endsection
+
+@section('subheadline')
+    <p class="herotext">Perbarui informasi program pelatihan yang ditampilkan pada halaman Home.</p>
+@endsection
+
+@section('content')
+<div class="hg-content-editor">
+
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form method="POST"
+          action="{{ route('program.update', $program->id_program) }}"
+          enctype="multipart/form-data">
+
+        @csrf
+        @method('PUT')
+
+        <div class="form-group">
+            <label for="nama">Nama Program</label>
+            <input type="text"
+                   id="nama"
+                   name="nama"
+                   class="form-control"
+                   value="{{ old('nama', $program->nama_program) }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="deskripsi">Deskripsi</label>
+            <textarea id="deskripsi"
+                      name="deskripsi"
+                      class="form-control"
+                      rows="4"
+                      required>{{ old('deskripsi', $program->deskripsi) }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="biaya">Biaya</label>
+            <input type="number"
+                   id="biaya"
+                   name="biaya"
+                   class="form-control"
+                   value="{{ old('biaya', $program->biaya) }}"
+                   min="0"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="durasi">Durasi</label>
+            <input type="text"
+                   id="durasi"
+                   name="durasi"
+                   class="form-control"
+                   value="{{ old('durasi', $program->durasi) }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="kuota">Kuota</label>
+            <input type="number"
+                   id="kuota"
+                   name="kuota"
+                   class="form-control"
+                   value="{{ old('kuota', $program->kuota) }}"
+                   min="1"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Gambar Program Saat Ini</label>
+
+            <div>
+                @if($program->gambar)
+                    <img src="{{ asset('storage/' . $program->gambar) }}"
+                         alt="Gambar {{ $program->nama_program }}"
+                         style="width: 250px; max-width: 100%; height: auto; border-radius: 8px;">
+                @else
+                    <p class="text-muted">Belum ada gambar.</p>
+                @endif
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="gambar">Ganti Gambar Program</label>
+
+            <input type="file"
+                   name="gambar"
+                   id="gambar"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png">
+
+            <small class="form-text text-muted">
+                Kosongkan jika tidak ingin mengganti gambar.
+                Format JPG, JPEG, PNG. Maksimal 2 MB.
+            </small>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ route('home') }}#program" class="btn btn-edit">
+                Batal
+            </a>
+
+            <button type="submit" class="btn btn-add">
+                Simpan Perubahan
+            </button>
+        </div>
+
+    </form>
+</div>
+@endsection

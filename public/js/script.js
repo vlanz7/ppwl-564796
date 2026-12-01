@@ -1,1 +1,1 @@
-alert("Selamat Datang di Website Pendaftaran Program LPK!")
+// alert("Selamat Datang di Website Pendaftaran Program LPK!")

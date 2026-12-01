@@ -1,65 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker3.min.css">
-    <title>Tambah Program</title>
-</head>
-<body>
-    <header>
-        <h1>Penambahan Program</h1>
-        <nav>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Program</a></li>
-                <li><a href="#">Contact</a></li>
+@extends('layout.template')
+
+@section('title', 'Tambah Program')
+
+@section('headline')
+    <h2 class="herotext">Tambah Program</h2>
+@endsection
+
+@section('subheadline')
+    <p class="herotext">Tambahkan program pelatihan baru yang akan ditampilkan pada halaman Home.</p>
+@endsection
+
+@section('content')
+<div class="hg-content-editor">
+
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
             </ul>
-        </nav>
-    </header>
+        </div>
+    @endif
 
-    <main>
-        <section>
-            <div class="container">
-                <h4>Tambah Program</h4>
-                
-                @if (count($errors)>0)
-                    <ul class="alert alert-danger">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                @endif
+    <form method="POST"
+          action="{{ route('program.store') }}"
+          enctype="multipart/form-data">
 
-                <form method="post" action="{{route('program.store')}}" enctype="multipart/form-data">
-                    @csrf
-                    <div>Nama Program <input type="text" name="nama"></div>
-                    <div>Deskripsi <input type="text" name="deskripsi"></div>
-                    <div>Biaya <input type="text" name="biaya"></div>
-                    <div>Durasi<input type="text" name="durasi"></div>
-                    <div>Kuota <input type="text" name="kuota"></div>
-                    <div class="form-group">
-                        <label for="gambar">Gambar Program</label>
-                        <input type="file" name="gambar" id="gambar" class="form-control" accept=".jpg,.jpeg,.png" required>
-                        <small class="form-text text-muted"> Format: JPG, JPEG, PNG. Maksimal 2 MB. </small>
-                    </div>
-                    <button type="submit">Simpan</button>
-                    <a href="{{'/home'}}">Kembali</a>
-                </form>
-            </div>
-        </section>
-    </main>
+        @csrf
 
-    <footer>
-        <div class="footer-col">Alamat:<br>@yield('alamat')</div>
-        <div class="footer-col">Sosial Media:<br>@yield('sosialmedia')</div>
-        <p>&copy; @yield('copyright')</p>
-    </footer>
+        <div class="form-group">
+            <label for="nama">Nama Program</label>
+            <input type="text"
+                   id="nama"
+                   name="nama"
+                   class="form-control"
+                   value="{{ old('nama') }}"
+                   required>
+        </div>
 
-    <script src="js/script.js"></script>
-</body>
-</html>
+        <div class="form-group">
+            <label for="deskripsi">Deskripsi</label>
+            <textarea id="deskripsi"
+                      name="deskripsi"
+                      class="form-control"
+                      rows="4"
+                      required>{{ old('deskripsi') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="biaya">Biaya</label>
+            <input type="number"
+                   id="biaya"
+                   name="biaya"
+                   class="form-control"
+                   value="{{ old('biaya') }}"
+                   min="0"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="durasi">Durasi</label>
+            <input type="text"
+                   id="durasi"
+                   name="durasi"
+                   class="form-control"
+                   value="{{ old('durasi') }}"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="kuota">Kuota</label>
+            <input type="number"
+                   id="kuota"
+                   name="kuota"
+                   class="form-control"
+                   value="{{ old('kuota') }}"
+                   min="1"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="gambar">Gambar Program</label>
+            <input type="file"
+                   name="gambar"
+                   id="gambar"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png"
+                   required>
+
+            <small class="form-text text-muted">
+                Format: JPG, JPEG, PNG. Maksimal 2 MB.
+            </small>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ route('home') }}#program" class="btn btn-edit">
+                Batal
+            </a>
+
+            <button type="submit" class="btn btn-add">
+                Simpan Program
+            </button>
+        </div>
+
+    </form>
+</div>
+@endsection

@@ -5,19 +5,21 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\GaleriProgramController;
-use App\Http\Controllers\PesertaController;
-use App\Http\Controllers\PembayaranController;
-use App\Http\Controllers\DetailPembayaranController;
-use Illuminate\Support\Facades\Mail;
+use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\NotificationController;
 
+// Login dengan Google
+Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 Route::middleware('auth')->group(function () {
-    Route::get('/home', [PageController::class, 'home'])->name('home');
+    Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/program/search', [ProgramController::class, 'search'])->name('program.search');
     Route::get('/galeri', [GaleriProgramController::class, 'index'])->name('galeri.index');
     Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
     Route::get('/pendaftaran/create', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
 
     Route::middleware('admin')->group(function () {
+        Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
         Route::get('/pendaftaran', [PendaftaranController::class, 'index'])->name('pendaftaran.index');
         Route::get('/program/create', [ProgramController::class, 'create'])->name('program.create');
         Route::post('/program', [ProgramController::class, 'store'])->name('program.store');
@@ -34,5 +36,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/galeri/{id}/edit', [GaleriProgramController::class, 'edit'])->name('galeri.edit');
         Route::put('/galeri/{id}', [GaleriProgramController::class, 'update'])->name('galeri.update');
         Route::delete('/galeri/{id}', [GaleriProgramController::class, 'destroy'])->name('galeri.destroy');
+        // Pengelolaan Konten About
+        Route::get('/about/edit', [PageController::class, 'editAbout'])->name('about.edit');
+        Route::put('/about', [PageController::class, 'updateAbout'])->name('about.update');
     });
 });

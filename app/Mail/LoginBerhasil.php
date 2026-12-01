@@ -15,7 +15,9 @@ class LoginBerhasil extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
     public function __construct(
-        public User $user
+        public User $user,
+        public string $loginAt,
+        public string $ipAddress
     ) {}
 
     public function envelope(): Envelope
@@ -29,7 +31,9 @@ class LoginBerhasil extends Mailable implements ShouldQueue
     {
         return new Content(
             view: 'emails.login-berhasil',
-            with: ['user' => $this->user,],
+            with: ['user' => $this->user,
+            'loginAt' => $this->loginAt,
+            'ipAddress' => $this->ipAddress,],
         );
     }
 

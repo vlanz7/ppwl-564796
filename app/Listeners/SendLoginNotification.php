@@ -17,7 +17,7 @@ class SendLoginNotification
         $user = $event->user;
         try {
             Mail::to($user->email)->send(
-                new LoginBerhasil($user)
+                new LoginBerhasil($user, now()->format('d-m-Y H:i:s'), request()->ip())
             );
         } catch (Throwable $e) {
             Log::error('Gagal mengirim email notifikasi login', [

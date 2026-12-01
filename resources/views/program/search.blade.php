@@ -12,10 +12,6 @@
     <h3 align="center" class="herotext">Program pelatihan bahasa Jepang dan persiapan kerja terlengkap dengan bimbingan instruktur berpengalaman.</h3>
 @endsection
 
-@section('buttonText')
-    Lihat Program!
-@endsection
-
 @section('alamat')
     Setiabudi, Jakarta Selatan
 @endsection
@@ -37,7 +33,7 @@
 
         <div class="program-header">
             <h2>Hasil Pencarian Program</h2>
-            <a  href="{{ url('/home') }}"class="btn btn-add">Kembali ke Program</a>
+            <a  href="{{ route('home') }}" class="btn btn-add">Kembali ke Program</a>
         </div>
 
         <div class="program-grid">
@@ -51,7 +47,6 @@
                     <p><strong>Biaya:</strong> Rp {{ number_format($program->biaya, 0, ',', '.') }}</p>
                     <p><strong>Durasi:</strong> {{ $program->durasi }}</p>
                     <p><strong>Kuota:</strong> {{ $program->kuota }}</p>
-                    <p><strong>Dokumen wajib:</strong> {{ $program->dokumen_wajib }}</p>
                 </div>
             @endforeach
         </div>
@@ -59,7 +54,7 @@
     @else
         <div class="alert alert-warning">
             <h4>Data program "{{ $cari }}" tidak ditemukan</h4>
-            <a  href="{{ url('/home') }}" class="btn btn-warning">Kembali</a>
+            <a href="{{ route('home') }}" class="btn btn-warning">Kembali</a>
         </div>
     @endif
 @endsection

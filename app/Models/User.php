@@ -8,7 +8,7 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     use Notifiable;
-    protected $fillable = ['email', 'password', 'level'];
+    protected $fillable = ['email', 'password', 'level', 'google_id'];
     protected $hidden = ['password', 'remember_token'];
     protected function casts(): array
     {
