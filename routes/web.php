@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('admin')->group(function () {
         Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
         Route::get('/pendaftaran', [PendaftaranController::class, 'index'])->name('pendaftaran.index');
+        Route::patch('/pendaftaran/{id}/status', [PendaftaranController::class, 'updateStatus'])->name('pendaftaran.updateStatus');
         Route::get('/program/create', [ProgramController::class, 'create'])->name('program.create');
         Route::post('/program', [ProgramController::class, 'store'])->name('program.store');
         Route::get('/program/{id}/edit', [ProgramController::class, 'edit'])->name('program.edit');

@@ -30,9 +30,4 @@ class Pendaftaran extends Model
     {
         return $this->belongsTo(Program::class, 'id_program', 'id_program');
     }
-
-    public function pembayaran()
-    {
-        return $this->hasOne(Pembayaran::class, 'id_pendaftaran','id_pendaftaran');
-    }
 }

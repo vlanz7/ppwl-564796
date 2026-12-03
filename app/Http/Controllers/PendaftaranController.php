@@ -17,11 +17,10 @@ class PendaftaranController extends Controller
         $programs = Program::all();
         $query = Pendaftaran::with([
             'peserta.user',
-            'program',
-            'pembayaran'
+            'program'
         ]);
         if ($request->filled('id_program')) {
-            $query->where('id_program', $request->id_program);
+            $query->where('pendaftarans.id_program', $request->id_program);
         }
         if ($request->filled('nama')) {
             $query->whereHas('peserta', function ($q) use ($request) {
@@ -38,7 +37,7 @@ class PendaftaranController extends Controller
         $no = $batas * ($pendaftarans->currentPage() - 1);
         $statistik = Pendaftaran::query();
         if ($request->filled('id_program')) {
-            $statistik->where('id_program', $request->id_program);
+            $statistik->where('pendaftarans.id_program', $request->id_program);
         }
         if ($request->filled('nama')) {
             $statistik->whereHas('peserta', function ($q) use ($request) {
@@ -118,5 +117,22 @@ class PendaftaranController extends Controller
         $programs = Program::orderBy('nama_program')->get();
         $peserta = $request->user()->peserta;
         return view('pendaftaran.create', compact('programs', 'peserta'));
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'status_pendaftaran' => 'required|in:Menunggu,Diverifikasi,Ditolak,Diterima',
+        ]);
+        // Cari data pendaftaran berdasarkan primary key
+        $pendaftaran = Pendaftaran::where('id_pendaftaran', $id)->firstOrFail();
+        // Simpan perubahan status
+        $pendaftaran->update([
+            'status_pendaftaran' => $validated['status_pendaftaran'],
+        ]);
+        return redirect()->back()->with(
+            'pesan',
+            'Status pendaftaran berhasil diperbarui.'
+        );
     }
 }

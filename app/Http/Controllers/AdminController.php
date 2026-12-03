@@ -12,12 +12,10 @@ class AdminController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
         User::create([
-            'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => $validated['password'],
             'level' => 'admin',
@@ -30,13 +28,11 @@ class AdminController extends Controller
     {
         $admin = User::where('level', 'admin')->findOrFail($id);
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email',
                 Rule::unique('users', 'email')->ignore($admin->id),
             ],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
-        $admin->name = $validated['name'];
         $admin->email = $validated['email'];
         if (!empty($validated['password'])) {
             $admin->password = $validated['password'];

@@ -38,7 +38,7 @@ class ProgramController extends Controller
             'kuota' => $validated['kuota'],
             'gambar' => $gambar,
         ]);
-        return redirect('home')->with('pesan', 'Data program berhasil disimpan');
+        return redirect('')->with('pesan', 'Data program berhasil disimpan');
     }
 
     public function edit(string $id)
